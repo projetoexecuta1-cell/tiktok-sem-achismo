@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kit Prático Bônus do curso TikTok sem Achismo: diagnóstico, gerador de roteiro, checklist, registro de experimentos e plano de 30 dias.">
+<title>Kit Prático Bônus | TikTok sem Achismo</title>
+<style>
+:root{--bg:#0b0e17;--panel:#121827;--text:#f5f7fb;--muted:#aab4c7;--cyan:#35d6e5;--line:#29344a;--good:#79dfb5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}.wrap{width:min(1000px,calc(100% - 36px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#0b0e17f2;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.06em;color:white;text-decoration:none;font-size:14px}.brand span{color:var(--cyan)}.nav a{font-size:13px;font-weight:800;text-decoration:none}
+.hero{padding:62px 0 46px;background:radial-gradient(ellipse at 80% 20%,#25345c 0,transparent 42%),linear-gradient(135deg,#101a2b,#0b0e17);border-bottom:1px solid var(--line)}
+.tag{color:var(--cyan);font-weight:900;letter-spacing:.15em;font-size:12px;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.045em;margin:14px 0}.hero p{font-size:18px;color:#c4cede;max-width:780px}.meta,.toc,.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #3b4a63;border-radius:30px;padding:6px 12px;color:#d8e1ef;font-size:12px}
+main{padding:32px 0 70px}.notice{background:#10202d;border:1px solid #2c5261;border-left:4px solid var(--cyan);padding:16px 18px;border-radius:0 13px 13px 0;margin:0 0 24px;color:#d8e3ef}.notice strong{color:var(--cyan)}
+.toc a,.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #40516b;border-radius:10px;text-decoration:none;color:#f5f7fb;font-size:13px;font-weight:800;background:#121827}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#071016;cursor:pointer}
+.block{padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:82px}.block h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}.sub{color:var(--muted);max-width:830px;margin:0 0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;margin:15px 0}.panel h3{margin:0 0 10px;font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:#101725;border:1px solid var(--line);border-radius:13px;padding:14px}.mini b{display:block;color:var(--cyan);margin-bottom:5px}.mini p{margin:0;color:var(--muted);font-size:14px}
+label{display:block;color:#e4ebf5;font-size:14px;font-weight:700;margin:10px 0 5px}input,textarea{width:100%;background:#0a111e;color:var(--text);border:1px solid #3a4960;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px}textarea{min-height:82px;resize:vertical}input:focus,textarea:focus{outline:2px solid #35d6e566;border-color:var(--cyan)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:flex-start;gap:10px;background:#101725;border:1px solid var(--line);border-radius:11px;padding:12px;color:#d8e1ef;font-size:14px}.check input{width:auto;margin:4px 0 0;accent-color:var(--cyan);flex:none}.check label{font-weight:500;margin:0;cursor:pointer}
+.meter{height:9px;background:#26344a;border-radius:99px;overflow:hidden;margin:12px 0}.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--good));transition:width .2s}.score{font-weight:800;color:var(--cyan)}
+.output{white-space:pre-wrap;background:#080f1b;border:1px solid #34445c;border-radius:12px;padding:16px;color:#e7eef8;min-height:90px;font-size:14px;line-height:1.65}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);background:#101725}td{color:#d5deeb}.muted{color:var(--muted);font-size:13px}
+.steps{display:grid;gap:10px}.week{display:grid;grid-template-columns:125px 1fr;gap:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.week strong{color:var(--cyan)}.week p{margin:0;color:#d4deeb}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+@media(max-width:680px){.grid,.checks{grid-template-columns:1fr}.hero{padding:44px 0 34px}.panel{padding:15px}.week{grid-template-columns:1fr;gap:5px}}
+@media print{body{background:white;color:#111;font-size:11pt}.hero{background:white;color:#111;padding:24px 0;border-bottom:2px solid #333}.hero p,.sub,.muted,.week p,.mini p,td{color:#333}.tag,.mini b,.week strong,.score{color:#111}header,.toc,.actions,footer{display:none!important}.panel,.mini,.week,.notice{background:white;border:1px solid #aaa;color:#111;break-inside:avoid}.output{background:white;color:#111}.block{break-inside:avoid}input,textarea{background:white;color:#111;border:1px solid #888}.check{background:white;color:#111;border:1px solid #aaa}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html">TIKTOK <span>SEM ACHISMO</span></a><a href="index.html#aulas">← Voltar ao curso</a></div></header>
+<section class="hero"><div class="wrap"><div class="tag">Material complementar • Bônus</div><h1>Kit Prático de Execução</h1><p>Ferramentas para transformar as dez aulas em decisões e ações concretas. Use os modelos, registre os testes e construa seu próprio histórico — sem depender de fórmulas mágicas.</p><div class="meta"><span class="pill">Diagnóstico de perfil</span><span class="pill">Gerador de roteiro</span><span class="pill">Registro de testes</span><span class="pill">Plano de 30 dias</span></div></div></section>
+<main class="wrap">
+<div class="notice"><strong>Princípio central:</strong> uma publicação isolada não prova que uma estratégia funciona ou falha. Compare conteúdos semelhantes, observe os dados disponíveis e trate explicações como hipóteses até haver evidência suficiente.</div>
+<nav class="toc" aria-label="Navegação do kit"><a href="#perfil">1. Diagnóstico</a><a href="#ideias">2. Banco de ideias</a><a href="#roteiro">3. Roteiro</a><a href="#checklist">4. Checklist</a><a href="#registro">5. Experimentos</a><a href="#plano">6. Plano</a><a href="#prompt">7. Prompt de IA</a></nav>
+
+<section class="block" id="perfil"><h2>1. Diagnóstico rápido do perfil</h2><p class="sub">Marque o que uma pessoa nova consegue entender ao visitar seu perfil.</p><div class="panel">
+<div class="checks" id="profileChecks">
+<div class="check"><input type="checkbox" id="p1"><label for="p1">Está claro para quem é meu conteúdo.</label></div>
+<div class="check"><input type="checkbox" id="p2"><label for="p2">A bio explica que valor a pessoa pode esperar.</label></div>
+<div class="check"><input type="checkbox" id="p3"><label for="p3">Os vídeos recentes combinam com meu posicionamento.</label></div>
+<div class="check"><input type="checkbox" id="p4"><label for="p4">Tenho vídeos fixados que apresentam minha proposta.</label></div>
+<div class="check"><input type="checkbox" id="p5"><label for="p5">Nome, imagem e apresentação são reconhecíveis.</label></div>
+<div class="check"><input type="checkbox" id="p6"><label for="p6">Existe uma razão clara para seguir, sem promessa exagerada.</label></div>
+</div><div class="meter"><span id="profileMeter"></span></div><div class="score" id="profileScore" aria-live="polite">0 de 6 itens resolvidos</div><p class="muted">Leitura orientativa, não uma nota oficial do TikTok: 0–2 indica falta de clareza; 3–4 indica ajustes pendentes; 5–6 indica apresentação mais consistente. O checklist não prevê alcance.</p>
+</div></section>
+
+<section class="block" id="ideias"><h2>2. Banco de ideias: 15 estruturas adaptáveis</h2><p class="sub">Use dúvidas reais observadas em comentários, mensagens, conversas e pesquisas. Não atribua volume ou popularidade a uma ideia sem dados.</p>
+<div class="grid">
+<div class="mini"><b>Responder dúvidas</b><p>1. “Como faço [tarefa] sem cometer [erro]?”</p><p>2. “O que acontece quando [situação comum]?”</p><p>3. “A diferença entre [opção A] e [opção B] é...”</p></div>
+<div class="mini"><b>Corrigir erros</b><p>4. “Se você tenta [objetivo], evite este erro...”</p><p>5. “Três sinais de que [processo] precisa de ajuste.”</p><p>6. “Um erro que dificulta [resultado] e como corrigi-lo.”</p></div>
+<div class="mini"><b>Ensinar processos</b><p>7. “Faça [tarefa] em três etapas.”</p><p>8. “Antes de começar [atividade], confira estes pontos.”</p><p>9. “Como eu organizaria [processo] do zero.”</p></div>
+<div class="mini"><b>Demonstrar e comparar</b><p>10. “Veja a diferença entre [A] e [B].”</p><p>11. “Demonstração: como resolver [problema] na prática.”</p><p>12. “O que muda quando você ajusta [variável]?”</p></div>
+<div class="mini"><b>Construir confiança</b><p>13. “O que eu gostaria de saber antes de começar em [tema].”</p><p>14. “Uma pergunta que recebi — e a resposta com contexto.”</p><p>15. “O que este exemplo ensina — e o que ele não prova.”</p></div>
+</div><div class="notice"><strong>Filtro editorial:</strong> confirme se o tema resolve uma dúvida identificável, se você consegue demonstrá-lo com honestidade e se o vídeo entrega o que o gancho promete.</div></section>
+
+<section class="block" id="roteiro"><h2>3. Gerador de roteiro curto</h2><p class="sub">O gerador organiza suas informações em uma estrutura de roteiro. Ele não valida a verdade das afirmações: revise exemplos, números e promessas antes de gravar.</p>
+<div class="panel"><div class="grid">
+<div><label for="audience">Público específico</label><input id="audience" placeholder="Ex.: pequenos lojistas que vendem pelo celular"></div>
+<div><label for="problem">Dúvida ou problema real</label><input id="problem" placeholder="Ex.: não sabem apresentar o produto"></div>
+<div><label for="solution">Orientação principal</label><textarea id="solution" placeholder="Explique a orientação em linguagem simples."></textarea></div>
+<div><label for="example">Exemplo ou demonstração</label><textarea id="example" placeholder="Descreva algo que possa mostrar na prática."></textarea></div>
+</div><label for="cta">Próxima ação para o espectador</label><input id="cta" placeholder="Ex.: comentar qual etapa gostaria de ver em detalhe">
+<div class="actions"><button class="btn primary" type="button" id="generateScript">Montar roteiro</button><button class="btn" type="button" id="copyScript">Copiar roteiro</button></div></div>
+<div class="panel"><h3>Seu roteiro estruturado</h3><div class="output" id="scriptOutput" aria-live="polite">Preencha os campos e clique em “Montar roteiro”.</div></div></section>
+
+<section class="block" id="checklist"><h2>4. Checklist antes de publicar</h2><p class="sub">Uma verificação de qualidade para reduzir falhas evitáveis. Não é fórmula de distribuição nem garantia de retenção.</p><div class="panel">
+<div class="checks" id="publishChecks">
+<div class="check"><input type="checkbox" id="c1"><label for="c1">O começo apresenta uma situação, pergunta ou benefício específico.</label></div>
+<div class="check"><input type="checkbox" id="c2"><label for="c2">O vídeo entrega o que o começo promete.</label></div>
+<div class="check"><input type="checkbox" id="c3"><label for="c3">Existe uma ideia central, sem desvios desnecessários.</label></div>
+<div class="check"><input type="checkbox" id="c4"><label for="c4">Incluí exemplo, demonstração ou explicação concreta.</label></div>
+<div class="check"><input type="checkbox" id="c5"><label for="c5">Revisei números e informações que precisam de fonte.</label></div>
+<div class="check"><input type="checkbox" id="c6"><label for="c6">Não inventei resultados, depoimentos, estatísticas ou tendências.</label></div>
+<div class="check"><input type="checkbox" id="c7"><label for="c7">O áudio está compreensível e o texto na tela é legível.</label></div>
+<div class="check"><input type="checkbox" id="c8"><label for="c8">O enquadramento não esconde informações importantes.</label></div>
+<div class="check"><input type="checkbox" id="c9"><label for="c9">A chamada para ação combina com o objetivo do vídeo.</label></div>
+<div class="check"><input type="checkbox" id="c10"><label for="c10">O vídeo tem utilidade mesmo para quem não me conhece.</label></div>
+</div><div class="meter"><span id="publishMeter"></span></div><div class="score" id="publishScore" aria-live="polite">0 de 10 itens verificados</div></div></section>
+
+<section class="block" id="registro"><h2>5. Registro de experimentos e aprendizados</h2><p class="sub">Anote o que testou, por que testou e o que observou. Para interpretar melhor, altere uma variável principal por vez em publicações comparáveis.</p>
+<div class="panel"><form id="experimentForm"><div class="grid">
+<div><label for="expDate">Data</label><input id="expDate" type="date" required></div>
+<div><label for="expTheme">Tema ou série</label><input id="expTheme" required placeholder="Ex.: dúvidas de iniciantes"></div>
+<div><label for="expHypothesis">Hipótese</label><input id="expHypothesis" required placeholder="Ex.: um exemplo inicial pode dar mais clareza"></div>
+<div><label for="expVariable">O que foi alterado?</label><input id="expVariable" required placeholder="Ex.: abertura; o restante ficou semelhante"></div>
+</div><label for="expObservation">Observação e dados disponíveis</label><textarea id="expObservation" required placeholder="Registre período, indicadores disponíveis e contexto. Separe observação de explicação."></textarea>
+<div class="actions"><button class="btn primary" type="submit">Salvar neste navegador</button><button class="btn" id="exportCsv" type="button">Exportar CSV</button><button class="btn" id="clearLog" type="button">Apagar registros</button></div>
+<p class="muted">Os registros ficam neste navegador e dispositivo. Exporte o CSV para manter uma cópia. Limpar os dados do navegador pode apagar os registros locais.</p></form></div>
+<div class="panel"><h3>Histórico</h3><div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Tema</th><th>Hipótese</th><th>Variável</th><th>Observação</th><th>Ação</th></tr></thead><tbody id="logRows"><tr><td colspan="6" class="muted">Nenhum registro salvo.</td></tr></tbody></table></div></div>
+<div class="notice"><strong>Regra de análise:</strong> “o vídeo teve mais visualizações” é observação; “o novo gancho causou o aumento” é interpretação. Compare publicações semelhantes e considere outras explicações.</div></section>
+
+<section class="block" id="plano"><h2>6. Plano de execução de 30 dias</h2><p class="sub">Ajuste o volume à sua disponibilidade. Três publicações bem planejadas por semana podem ser mais sustentáveis do que uma meta diária impossível de manter. Frequência não garante alcance.</p>
+<div class="steps">
+<div class="week"><strong>Semana 1<br>Diagnosticar</strong><p>Revise o perfil; escolha um objetivo prioritário; registre os dados de referência disponíveis; reúna dez dúvidas reais; selecione dois ou três pilares editoriais.</p></div>
+<div class="week"><strong>Semana 2<br>Testar</strong><p>Publique conteúdos de um pilar. Teste abordagens ou aberturas diferentes sem mudar tudo ao mesmo tempo. Anote a hipótese antes de publicar.</p></div>
+<div class="week"><strong>Semana 3<br>Aprimorar</strong><p>Identifique perguntas ainda sem resposta e formatos que consegue produzir com qualidade. Refaça uma ideia com uma melhoria específica.</p></div>
+<div class="week"><strong>Semana 4<br>Consolidar</strong><p>Compare conteúdos semelhantes; separe fatos, hipóteses e dúvidas; mantenha o que vale repetir, ajuste o que precisa e planeje o próximo ciclo.</p></div>
+</div>
+<div class="panel"><h3>Ritual semanal de 30 minutos</h3><div class="grid">
+<div class="mini"><b>10 minutos — observar</b><p>Reúna indicadores disponíveis e leia comentários e perguntas.</p></div>
+<div class="mini"><b>10 minutos — interpretar</b><p>Compare conteúdos semelhantes e formule uma hipótese testável.</p></div>
+<div class="mini"><b>10 minutos — decidir</b><p>Escolha uma ação: manter, ajustar ou testar.</p></div>
+<div class="mini"><b>Regra de foco</b><p>Não mude público, tema, formato, gancho e frequência de uma só vez.</p></div>
+</div></div></section>
+
+<section class="block" id="prompt"><h2>7. Prompt de IA: assistente editorial sem achismo</h2><p class="sub">Use o comando para organizar pesquisa e planejamento. A IA ajuda a estruturar ideias; não deve inventar demanda ou substituir a verificação dos fatos.</p>
+<div class="panel"><div class="output" id="aiPrompt">Atue como meu assistente editorial para um perfil no TikTok.
+
+Meu nicho é: [PREENCHA].
+O público que quero atender é: [PREENCHA].
+As dúvidas, comentários ou problemas que observei são: [COLE AQUI].
+Os recursos e o tempo que tenho para produzir são: [PREENCHA].
+
+Sua tarefa:
+1. Organize as dúvidas fornecidas em temas e subtemas.
+2. Diferencie fatos fornecidos, hipóteses e informações que precisam ser verificadas.
+3. Não invente volume de buscas, tamanho de público, tendências, estatísticas, RPM, visualizações ou regras do TikTok.
+4. Não apresente hipótese como demanda comprovada. Quando faltar evidência, diga o que falta e sugira um teste barato.
+5. Proponha 10 ideias com público, problema, promessa realista, demonstração possível e chamada para ação.
+6. Escreva três roteiros curtos sem clickbait e sem promessas garantidas.
+7. Monte um plano de teste que altere uma variável principal por vez.
+8. Para afirmações atuais sobre ferramentas ou regras do TikTok, indique fontes oficiais atualizadas antes de afirmar.
+
+Apresente a resposta em tabela e termine com as três próximas ações mais importantes.</div><div class="actions"><button class="btn primary" type="button" id="copyPrompt">Copiar prompt</button><button class="btn" type="button" id="printPage">Imprimir / salvar em PDF</button></div></div></section>
+
+<section class="block"><h2>Como interpretar sinais sem precipitar conclusões</h2><p class="sub">As hipóteses abaixo são pontos de investigação, não diagnósticos automáticos.</p><div class="panel" style="overflow-x:auto"><table><thead><tr><th>O que observa</th><th>O que investigar</th><th>Evite concluir</th></tr></thead><tbody>
+<tr><td>Poucas visualizações</td><td>Distribuição, visibilidade, elegibilidade quando indicada, clareza do tema e histórico da conta.</td><td>“Fui penalizado” ou “o horário matou o vídeo”.</td></tr>
+<tr><td>As pessoas saem antes do final</td><td>Clareza inicial, ritmo, repetição e entrega da promessa.</td><td>“Todo vídeo precisa ser curto”.</td></tr>
+<tr><td>Visualizações, mas poucas visitas ao perfil</td><td>Coerência entre tema do vídeo e proposta do perfil.</td><td>“Preciso pedir para seguir em todos os vídeos”.</td></tr>
+<tr><td>Visitas ao perfil, mas poucos seguidores</td><td>Bio, vídeos fixados, consistência temática e valor futuro.</td><td>“Preciso mudar todo o perfil”.</td></tr>
+<tr><td>Muitos comentários, mas dúvidas continuam</td><td>Clareza da explicação e perguntas que se repetem.</td><td>“Comentários provam que o problema foi resolvido”.</td></tr>
+</tbody></table></div></section>
+</main>
+<footer><div class="wrap">TikTok sem Achismo • Material educativo independente. Não é afiliado, patrocinado ou endossado pelo TikTok.</div></footer>
+<script>
+(function(){
+ const profileIds=['p1','p2','p3','p4','p5','p6'],publishIds=['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10'];
+ function update(ids,meter,score,label){const n=ids.filter(id=>document.getElementById(id).checked).length;document.getElementById(meter).style.width=(n/ids.length*100)+'%';document.getElementById(score).textContent=n+' de '+ids.length+' '+label;}
+ profileIds.concat(publishIds).forEach(id=>document.getElementById(id).addEventListener('change',()=>{update(profileIds,'profileMeter','profileScore','itens resolvidos');update(publishIds,'publishMeter','publishScore','itens verificados');}));
+ update(profileIds,'profileMeter','profileScore','itens resolvidos');update(publishIds,'publishMeter','publishScore','itens verificados');
+ function fallbackCopy(v){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');alert('Texto copiado.');}catch(e){alert('Selecione e copie o texto manualmente.');}t.remove();}
+ function copy(v){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(()=>alert('Texto copiado.')).catch(()=>fallbackCopy(v));}else fallbackCopy(v);}
+ document.getElementById('generateScript').addEventListener('click',function(){
+  const a=document.getElementById('audience').value.trim(),p=document.getElementById('problem').value.trim(),s=document.getElementById('solution').value.trim(),e=document.getElementById('example').value.trim(),c=document.getElementById('cta').value.trim();
+  if(!a||!p||!s||!e||!c){alert('Preencha os cinco campos para montar o roteiro.');return;}
+  const result='GANCHO\\nSe você é '+a+' e enfrenta '+p+', este vídeo é para você.\\n\\nCONTEXTO\\nExplique por que essa situação merece atenção, sem presumir que existe uma solução única.\\n\\nORIENTAÇÃO\\n'+s+'\\n\\nDEMONSTRAÇÃO\\n'+e+'\\n\\nFECHAMENTO\\nResuma a ideia e convide a pessoa a: '+c+'.\\n\\nREVISÃO\\nConfirme se o vídeo entrega a promessa e se as afirmações precisam de fonte.';
+  document.getElementById('scriptOutput').textContent=result;
+ });
+ document.getElementById('copyScript').addEventListener('click',()=>copy(document.getElementById('scriptOutput').textContent));
+ document.getElementById('copyPrompt').addEventListener('click',()=>copy(document.getElementById('aiPrompt').textContent));
+ document.getElementById('printPage').addEventListener('click',()=>window.print());
+ const KEY='tiktok_sem_achismo_experimentos_v1';let entries=[];
+ try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[];}catch(e){entries=[];}
+ const tbody=document.getElementById('logRows');
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(entries));}catch(e){alert('Não foi possível salvar localmente. Exporte os dados em CSV.');}}
+ function render(){
+  tbody.textContent='';
+  if(!entries.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Nenhum registro salvo.';td.className='muted';tr.appendChild(td);tbody.appendChild(tr);return;}
+  entries.forEach((item,i)=>{const tr=document.createElement('tr');[item.date,item.theme,item.hypothesis,item.variable,item.observation].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Excluir';b.addEventListener('click',()=>{entries.splice(i,1);save();render();});td.appendChild(b);tr.appendChild(td);tbody.appendChild(tr);});
+ }
+ document.getElementById('expDate').value=new Date().toISOString().slice(0,10);
+ document.getElementById('experimentForm').addEventListener('submit',function(ev){
+  ev.preventDefault();entries.unshift({date:document.getElementById('expDate').value,theme:document.getElementById('expTheme').value.trim(),hypothesis:document.getElementById('expHypothesis').value.trim(),variable:document.getElementById('expVariable').value.trim(),observation:document.getElementById('expObservation').value.trim()});
+  save();render();this.reset();document.getElementById('expDate').value=new Date().toISOString().slice(0,10);
+ });
+ document.getElementById('exportCsv').addEventListener('click',function(){
+  if(!entries.length){alert('Ainda não existem registros.');return;}
+  const rows=[['Data','Tema','Hipótese','Variável','Observação']].concat(entries.map(x=>[x.date,x.theme,x.hypothesis,x.variable,x.observation]));
+  const csv='\\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='registro-experimentos-tiktok-sem-achismo.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ });
+ document.getElementById('clearLog').addEventListener('click',function(){if(entries.length&&confirm('Apagar todos os registros deste navegador?')){entries=[];save();render();}});
+ render();
+})();
+</script></body></html>
