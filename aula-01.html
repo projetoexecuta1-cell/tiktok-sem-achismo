@@ -3,95 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aula 1 do curso TikTok sem Achismo: como o TikTok funciona e como seus vídeos são recomendados.">
-<title>Aula 1 | TikTok sem Achismo</title>
+<meta name="description" content="Aula 1 — apresentação visual sobre o funcionamento do TikTok e seus sistemas de recomendação.">
+<title>Módulo 01 | TikTok sem Achismo</title>
 <style>
-:root{--bg:#0b0e17;--panel:#121827;--panel2:#192235;--text:#f5f7fb;--muted:#aab4c7;--cyan:#35d6e5;--pink:#e34ad4;--line:#29344a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-a{color:var(--cyan)}.wrap{width:min(900px,calc(100% - 36px));margin:auto}
-header{border-bottom:1px solid var(--line);background:#0b0e17f2;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.nav{height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:900;letter-spacing:.06em;color:white;text-decoration:none;font-size:14px}.brand span{color:var(--cyan)}.back{color:var(--cyan);text-decoration:none;font-size:14px;font-weight:700}
-.hero{padding:62px 0 48px;background:radial-gradient(ellipse at 80% 20%,#25345c 0,transparent 42%),linear-gradient(135deg,#101a2b,#0b0e17);border-bottom:1px solid var(--line)}
-.tag{color:var(--cyan);font-weight:900;letter-spacing:.15em;font-size:12px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.045em;margin:14px 0}.hero p{font-size:18px;color:#c4cede;max-width:760px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #3b4a63;border-radius:30px;padding:6px 12px;color:#d8e1ef;font-size:12px}
-main{padding:42px 0 70px}.intro{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:18px;margin-bottom:28px}.intro h2{margin-top:0}.section{padding:22px 0;border-bottom:1px solid var(--line)}h2{font-size:26px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}h3{font-size:19px;margin:20px 0 8px}p{color:#d0d8e6;margin:8px 0 14px}ul,ol{color:#d0d8e6;padding-left:24px}li{margin:7px 0}.callout{border-left:4px solid var(--cyan);background:#10202d;padding:16px 18px;border-radius:0 12px 12px 0;margin:18px 0}.callout strong{color:var(--cyan)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.mini b{display:block;color:var(--cyan);margin-bottom:6px}.mini span{font-size:14px;color:var(--muted)}
-.exercise{background:linear-gradient(145deg,#151e30,#101622);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}.exercise h3{margin-top:0}.quiz{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:16px;margin:18px 0}.q{padding:14px 0;border-bottom:1px solid var(--line)}.q:last-of-type{border:0}.q p{font-weight:750;color:white}.q label{display:block;color:#d0d8e6;margin:8px 0;cursor:pointer}.q input{accent-color:var(--cyan);margin-right:8px}.action{background:var(--cyan);border:0;color:#071016;padding:11px 17px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:14px}.result{margin-top:14px;font-weight:800}.navbottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid #40516b;color:white;text-decoration:none;font-weight:800}.btn.primary{background:var(--cyan);color:#071016;border-color:var(--cyan)}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
-@media(max-width:650px){.cards{grid-template-columns:1fr}.hero{padding:44px 0 36px}.nav{height:60px}.back{font-size:12px}.intro,.exercise{padding:18px}}
+:root{--bg:#080c16;--panel:#121c2e;--text:#f5f8ff;--muted:#aab8cc;--cyan:#42dbea;--pink:#ef69d7;--line:#2a3a53;--gold:#ffd27a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,a{font:inherit}button{cursor:pointer}
+.deck{height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 75% 15%,#182c4d 0,transparent 40%),linear-gradient(135deg,#080c16,#0d1424)}
+.top{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #26344a;background:#090f1c}
+.brand{font-weight:900;letter-spacing:.12em;font-size:12px}.brand span{color:var(--cyan)}.module{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:4vh 5vw 3vh}
+.slide{width:min(1220px,100%);height:min(720px,100%);min-height:0;display:none;position:relative;overflow:hidden;border:1px solid #2c405d;border-radius:26px;padding:clamp(26px,5vw,72px);background:linear-gradient(145deg,rgba(21,34,56,.97),rgba(12,19,33,.98));box-shadow:0 28px 90px #0008}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:enter .32s ease}
+@keyframes enter{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.slide:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-150px;top:-170px;background:radial-gradient(circle,#35d6e522,transparent 68%);pointer-events:none}
+.kicker{color:var(--cyan);font-weight:900;font-size:clamp(11px,1.2vw,14px);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(40px,6.2vw,82px);line-height:.99;letter-spacing:-.055em;margin:0 0 24px;max-width:1000px}
+h1 em{font-style:normal;color:var(--cyan)}h2{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 0 24px;max-width:1000px}
+.lead{font-size:clamp(18px,2vw,25px);line-height:1.45;color:#d1dced;max-width:900px}
+.small{font-size:clamp(14px,1.4vw,18px);color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{border:1px solid #354963;border-radius:18px;background:linear-gradient(150deg,#1a2940,#111a2b);padding:clamp(17px,2vw,26px);min-height:150px}
+.card .symbol{font-size:clamp(28px,3vw,42px);color:var(--cyan);margin-bottom:14px}.card h3{font-size:clamp(17px,1.7vw,23px);margin:0 0 10px}.card p{font-size:clamp(14px,1.3vw,17px);color:var(--muted);line-height:1.45;margin:0}
+.statement{font-size:clamp(27px,4.2vw,54px);line-height:1.12;letter-spacing:-.035em;font-weight:850;max-width:980px}.statement strong{color:var(--cyan)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.panel{padding:24px;border-radius:18px;border:1px solid #354963;background:#101a2b}.panel .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:900}.panel h3{font-size:clamp(21px,2.5vw,32px);margin:12px 0}.panel p{color:var(--muted);font-size:clamp(15px,1.5vw,19px);line-height:1.5;margin:0}
+.flow{display:flex;align-items:stretch;gap:10px;margin-top:34px}.flow div{flex:1;border:1px solid #3a4d67;background:#111d30;border-radius:15px;padding:20px 12px;text-align:center;font-weight:800;font-size:clamp(14px,1.5vw,19px)}.flow b{display:block;color:var(--cyan);font-size:clamp(22px,2.5vw,32px);margin-bottom:9px}.flow i{font-style:normal;color:var(--pink);font-size:24px;align-self:center}
+.callout{border-left:5px solid var(--cyan);background:#102637;padding:20px 24px;border-radius:0 14px 14px 0;margin-top:28px;font-size:clamp(17px,1.8vw,23px);line-height:1.45;max-width:950px}
+.list{display:grid;gap:13px;margin-top:12px}.item{display:flex;gap:16px;align-items:center;font-size:clamp(17px,1.8vw,23px);line-height:1.3}.item b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#16394a;color:var(--cyan);font-size:16px}
+.big-number{font-size:clamp(70px,11vw,140px);font-weight:950;line-height:.9;color:var(--cyan);letter-spacing:-.08em}
+.footer{height:66px;flex:none;display:flex;align-items:center;gap:18px;padding:0 4vw;border-top:1px solid #26344a;background:#090f1c}
+.progress{height:5px;background:#24334a;flex:1;border-radius:20px;overflow:hidden}.progress span{height:100%;width:10%;display:block;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .25s}
+.counter{color:var(--muted);font-size:13px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:8px}.controls button{border:1px solid #435673;background:#15233a;color:white;border-radius:10px;padding:9px 13px;font-weight:800}.controls button.primary{background:var(--cyan);color:#061018;border-color:var(--cyan)}
+.hint{font-size:11px;color:#8191a8;white-space:nowrap}
+@media(max-width:760px){.top{height:48px}.module{display:none}.stage{padding:12px}.slide{border-radius:18px;padding:24px;overflow:auto}.grid{grid-template-columns:1fr;gap:10px;margin-top:16px}.card{min-height:auto;padding:14px}.two{grid-template-columns:1fr;gap:10px;margin-top:12px}.panel{padding:16px}.flow{flex-direction:column}.flow i{transform:rotate(90deg)}.footer{height:58px;padding:0 12px;gap:8px}.hint{display:none}.controls button{padding:8px 10px}.lead{font-size:17px}}
+@media(max-height:650px) and (min-width:761px){.slide{padding:30px 48px}.grid{margin-top:14px}.card{min-height:120px;padding:16px}.kicker{margin-bottom:10px}h2{margin-bottom:14px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">TIKTOK <span>SEM ACHISMO</span></a><a class="back" href="index.html#aulas">← Voltar ao catálogo</a></div></header>
-<section class="hero"><div class="wrap">
-<div class="tag">Curso de Crescimento • Aula 01</div>
-<h1>Como o TikTok funciona e como seus vídeos são recomendados</h1>
-<p>Entenda o feed Para Você, os principais grupos de sinais utilizados nas recomendações e por que ter seguidores não garante que todas as publicações terão grande distribuição.</p>
-<div class="meta"><span class="pill">Duração estimada: 30–40 minutos</span><span class="pill">Fundamentos</span><span class="pill">Com exercício e avaliação</span></div>
-</div></section>
-<main class="wrap">
-<div class="intro"><h2>Objetivos da aula</h2><p>Ao concluir esta aula, você deverá conseguir:</p><ul><li>Compreender o funcionamento geral do feed Para Você.</li><li>Identificar os principais grupos de sinais considerados nas recomendações.</li><li>Distinguir número de seguidores de distribuição de uma publicação.</li><li>Reconhecer fatores que podem limitar a recomendação de um vídeo.</li><li>Analisar publicações para identificar oportunidades de melhoria.</li></ul></div>
-
-<section class="section"><h2>1. Introdução: o TikTok não funciona como muita gente imagina</h2>
-<p>Ter muitos seguidores não significa que todos os seus vídeos terão muitas visualizações. Esse é um dos primeiros conceitos que qualquer criador precisa compreender.</p>
-<p>Um vídeo pode alcançar pessoas que nunca ouviram falar do criador. Isso acontece porque a plataforma utiliza sistemas de recomendação para selecionar conteúdos que podem ser relevantes para cada usuário.</p>
-<p>Portanto, o desempenho de uma publicação não depende exclusivamente do tamanho da conta. Um criador com poucos seguidores pode alcançar uma audiência expressiva; da mesma forma, uma conta grande pode publicar um vídeo com pouco alcance.</p>
-<div class="callout"><strong>Ideia central:</strong> não basta publicar esperando que o algoritmo distribua o vídeo. O criador precisa compreender o público e produzir conteúdos relevantes para ele.</div>
+<div class="deck">
+<header class="top"><div class="brand">TIKTOK <span>SEM ACHISMO</span></div><div class="module">MÓDULO 01 · FUNDAMENTOS</div></header>
+<main class="stage" aria-live="polite">
+<section class="slide active">
+<div class="kicker">Aula 01 · Fundamentos da plataforma</div>
+<h1>Como o TikTok funciona e como seus vídeos são <em>recomendados</em></h1>
+<p class="lead">Entenda por que alguns conteúdos chegam a pessoas que ainda não conhecem o criador — e o que isso muda na sua estratégia.</p>
+<div class="callout"><strong>Menos achismo. Mais compreensão do público, do conteúdo e dos dados.</strong></div>
 </section>
-
-<section class="section"><h2>2. Como funciona o feed Para Você?</h2>
-<p>O feed Para Você é uma área personalizada que apresenta vídeos selecionados de acordo com diferentes sinais relacionados ao comportamento e aos interesses de cada usuário.</p>
-<div class="cards">
-<div class="mini"><b>Interações do usuário</b><span>Vídeos curtidos, compartilhados, comentados, assistidos até o fim, ignorados ou marcados como não interessantes; contas seguidas.</span></div>
-<div class="mini"><b>Informações do conteúdo</b><span>Legendas, hashtags, sons utilizados, tema e outras características da publicação.</span></div>
-<div class="mini"><b>Informações do usuário</b><span>Idioma, localização aproximada, configurações do dispositivo e preferências de conteúdo.</span></div>
-</div>
-<p>Esses sinais não possuem necessariamente o mesmo peso. A importância de cada um pode variar conforme o contexto e os sistemas de recomendação da plataforma. Não existe uma fórmula pública simples que permita prever com certeza o alcance de cada vídeo.</p>
+<section class="slide">
+<div class="kicker">O ponto de partida</div>
+<h2>Um erro comum de quem está começando</h2>
+<div class="statement">“Tenho poucos seguidores, então meus vídeos não podem alcançar muita gente.”</div>
+<div class="callout">Essa conclusão está errada: o número de seguidores não é uma garantia nem um limite fixo de distribuição.</div>
 </section>
-
-<section class="section"><h2>3. O que isso significa na prática?</h2>
-<p>Imagine dois criadores que publicam vídeos sobre culinária:</p>
-<ul><li><strong>Criador A:</strong> possui 500 seguidores e publica uma receita com explicação clara, demonstração visual e conteúdo útil.</li><li><strong>Criador B:</strong> possui 50 mil seguidores, mas publica um vídeo sem uma proposta muito clara.</li></ul>
-<p>É possível que o vídeo do Criador A tenha melhor desempenho. O exemplo é ilustrativo: não é uma previsão nem uma regra automática.</p>
-<div class="callout"><strong>Lição:</strong> seguidores representam uma audiência potencial, mas não garantem distribuição ou visualizações.</div>
-</section>
-
-<section class="section"><h2>4. Erros que enfraquecem a estratégia</h2>
-<ol><li>Publicar sem conhecer o público.</li><li>Copiar tendências sem adaptá-las ao próprio conteúdo.</li><li>Utilizar hashtags sem relação com o vídeo.</li><li>Começar sem apresentar uma razão para continuar assistindo.</li><li>Publicar sem uma linha editorial.</li><li>Avaliar o desempenho apenas pela quantidade de curtidas.</li><li>Acreditar que existe um horário mágico que garante visualizações.</li></ol>
-<p>Esses pontos são problemas de estratégia e qualidade editorial; não devem ser interpretados como uma lista oficial de penalidades do TikTok.</p>
-</section>
-
-<section class="section"><h2>5. Demonstração prática: observe o seu feed</h2>
-<p>Abra o TikTok e faça uma observação orientada. O objetivo não é tentar descobrir uma fórmula secreta, mas perceber como recomendações personalizadas aparecem no uso real.</p>
-<ol><li>Abra o feed Para Você.</li><li>Observe dez vídeos consecutivos.</li><li>Identifique os assuntos apresentados.</li><li>Observe quais vídeos despertam seu interesse e quais você ignora.</li><li>Analise quais características fizeram você continuar assistindo.</li><li>Observe se aparecem conteúdos de criadores que você ainda não segue.</li></ol>
-</section>
-
-<section class="section"><h2>6. Exercício da aula</h2>
-<div class="exercise"><h3>Análise de cinco vídeos do mesmo nicho</h3>
-<p>Escolha cinco vídeos de um mesmo nicho e preencha suas observações. Você pode usar um caderno ou uma planilha.</p>
-<ul><li><strong>Tema:</strong> sobre o que é o vídeo?</li><li><strong>Abertura:</strong> como começa?</li><li><strong>Interesse:</strong> o que desperta curiosidade ou utilidade?</li><li><strong>Desenvolvimento:</strong> como apresenta a informação?</li><li><strong>Encerramento:</strong> como termina?</li></ul>
-<p>Depois, responda: qual vídeo apresentou a proposta mais clara? Qual despertou mais interesse? Qual explicou melhor o assunto? O que você poderia adaptar aos seus próprios conteúdos?</p>
+<section class="slide">
+<div class="kicker">Conceito essencial</div>
+<h2>O que é o feed Para Você?</h2>
+<p class="lead">É uma área personalizada que recomenda vídeos considerando sinais sobre interesses, comportamento e características do conteúdo.</p>
+<div class="grid">
+<article class="card"><div class="symbol">◎</div><h3>Descoberta</h3><p>O usuário pode encontrar criadores que ainda não segue.</p></article>
+<article class="card"><div class="symbol">⌁</div><h3>Personalização</h3><p>As recomendações variam conforme cada pessoa e seu contexto.</p></article>
+<article class="card"><div class="symbol">↻</div><h3>Aprendizado</h3><p>As interações ajudam a ajustar recomendações ao longo do tempo.</p></article>
 </div>
 </section>
-
-<section class="section"><h2>7. Avaliação da aprendizagem</h2>
-<p>Responda às cinco questões para verificar se compreendeu os conceitos centrais.</p>
-<div class="quiz" id="quiz">
-<div class="q"><p>1. Ter muitos seguidores garante que todos os vídeos terão muitas visualizações?</p><label><input type="radio" name="q1" value="a"> Sim, sempre.</label><label><input type="radio" name="q1" value="b"> Não. Seguidores não garantem distribuição.</label><label><input type="radio" name="q1" value="c"> Sim, desde que publique diariamente.</label></div>
-<div class="q"><p>2. Qual é a função do feed Para Você?</p><label><input type="radio" name="q2" value="a"> Mostrar somente vídeos de pessoas seguidas.</label><label><input type="radio" name="q2" value="b"> Apresentar conteúdos personalizados ao usuário.</label><label><input type="radio" name="q2" value="c"> Mostrar apenas vídeos patrocinados.</label></div>
-<div class="q"><p>3. Qual destes elementos pode ser considerado um sinal de interesse?</p><label><input type="radio" name="q3" value="a"> Assistir a um vídeo até o fim.</label><label><input type="radio" name="q3" value="b"> Ter um celular novo.</label><label><input type="radio" name="q3" value="c"> Trocar a foto do perfil.</label></div>
-<div class="q"><p>4. As hashtags garantem que um vídeo viralize?</p><label><input type="radio" name="q4" value="a"> Sim.</label><label><input type="radio" name="q4" value="b"> Não.</label><label><input type="radio" name="q4" value="c"> Somente quando são populares.</label></div>
-<div class="q"><p>5. Qual é a melhor atitude para compreender o desempenho de um vídeo?</p><label><input type="radio" name="q5" value="a"> Observar somente as curtidas.</label><label><input type="radio" name="q5" value="b"> Comparar apenas o número de seguidores.</label><label><input type="radio" name="q5" value="c"> Analisar diferentes indicadores e o comportamento do público.</label></div>
-<button class="action" type="button" onclick="gradeQuiz()">Corrigir avaliação</button><div class="result" id="result" aria-live="polite"></div>
+<section class="slide">
+<div class="kicker">Como pensar nas recomendações</div>
+<h2>Três grupos de sinais ajudam a personalizar o feed</h2>
+<div class="grid">
+<article class="card"><div class="symbol">♥</div><h3>Interações</h3><p>Assistir, concluir, pular, curtir, comentar, compartilhar e seguir.</p></article>
+<article class="card"><div class="symbol">▣</div><h3>Informações do vídeo</h3><p>Tema, legenda, som, hashtags e outras características da publicação.</p></article>
+<article class="card"><div class="symbol">⌖</div><h3>Contexto do usuário</h3><p>Idioma, localização aproximada, dispositivo e configurações.</p></article>
+</div>
+<p class="small" style="margin-top:20px">A plataforma considera múltiplos sinais. Seus pesos variam; não existe uma fórmula pública simples para prever o alcance.</p>
+</section>
+<section class="slide">
+<div class="kicker">O que isso significa na prática</div>
+<h2>Seguidores não são a mesma coisa que distribuição</h2>
+<div class="two">
+<div class="panel"><div class="label">Criador A</div><div class="big-number">500</div><h3>Seguidores</h3><p>Publica um vídeo claro, útil e relevante para um público específico.</p></div>
+<div class="panel"><div class="label">Criador B</div><div class="big-number">50 mil</div><h3>Seguidores</h3><p>Publica um vídeo sem proposta clara ou conexão com quem assiste.</p></div>
+</div>
+<div class="callout">É possível que o vídeo do Criador A alcance mais pessoas. O exemplo ilustra uma possibilidade, não uma regra nem uma promessa.</div>
+</section>
+<section class="slide">
+<div class="kicker">O trabalho do criador</div>
+<h2>O que você controla — e o que não controla</h2>
+<div class="two">
+<div class="panel"><div class="label">Você pode controlar</div><div class="list">
+<div class="item"><b>1</b> Clareza do tema e da promessa</div><div class="item"><b>2</b> Qualidade e utilidade do conteúdo</div><div class="item"><b>3</b> Abertura, ritmo e edição</div><div class="item"><b>4</b> Análise e melhoria dos próximos vídeos</div>
+</div></div>
+<div class="panel"><div class="label">Você não controla diretamente</div><div class="list">
+<div class="item"><b>×</b> A reação de cada espectador</div><div class="item"><b>×</b> A distribuição exata de cada vídeo</div><div class="item"><b>×</b> Uma quantidade garantida de visualizações</div><div class="item"><b>×</b> Uma fórmula secreta de viralização</div>
+</div></div>
 </div>
 </section>
-
-<section class="section"><h2>8. Conclusão</h2>
-<p>O TikTok utiliza sistemas de recomendação para apresentar conteúdos que possam interessar a cada usuário. O trabalho do criador é conhecer o público, produzir conteúdos relevantes e analisar os resultados.</p>
-<div class="callout"><strong>Regra para levar desta aula:</strong> não confunda tamanho da audiência com garantia de distribuição. Estude o conteúdo, o público e os sinais de desempenho.</div>
+<section class="slide">
+<div class="kicker">Armadilhas comuns</div>
+<h2>Quatro ideias que atrapalham sua estratégia</h2>
+<div class="list">
+<div class="item"><b>01</b> “Existe um horário mágico que garante alcance.”</div>
+<div class="item"><b>02</b> “Basta colocar muitas hashtags.”</div>
+<div class="item"><b>03</b> “Se um vídeo foi mal, a conta está condenada.”</div>
+<div class="item"><b>04</b> “Curtidas sozinhas explicam o desempenho.”</div>
+</div>
+<div class="callout">Troque certezas sem evidência por observação, hipóteses e testes.</div>
 </section>
-
-<div class="navbottom"><a class="btn" href="index.html#aulas">← Voltar ao catálogo</a><a class="btn primary" href="index.html#aulas">Próxima aula: em preparação →</a></div>
+<section class="slide">
+<div class="kicker">Demonstração guiada</div>
+<h2>Observe o feed como um pesquisador</h2>
+<div class="flow">
+<div><b>01</b>Observe 10 vídeos</div><i>→</i>
+<div><b>02</b>Identifique os temas</div><i>→</i>
+<div><b>03</b>Note o que prende atenção</div><i>→</i>
+<div><b>04</b>Registre padrões</div>
+</div>
+<p class="lead" style="margin-top:28px">Pergunte: por que parei neste vídeo? O que ficou claro nos primeiros segundos? Que valor ele entregou?</p>
+</section>
+<section class="slide">
+<div class="kicker">Exercício da aula</div>
+<h2>Analise cinco vídeos do seu nicho</h2>
+<div class="grid">
+<article class="card"><div class="symbol">01</div><h3>Abertura</h3><p>Como o vídeo conquista atenção?</p></article>
+<article class="card"><div class="symbol">02</div><h3>Promessa</h3><p>O que o espectador espera receber?</p></article>
+<article class="card"><div class="symbol">03</div><h3>Entrega</h3><p>O conteúdo cumpre o que promete?</p></article>
+</div>
+<div class="callout">Anote o que funciona e o que pode ser adaptado ao seu conteúdo — sem copiar mecanicamente.</div>
+</section>
+<section class="slide">
+<div class="kicker">Fechamento · Aula 01</div>
+<div class="big-number">3</div>
+<h2>Ideias para levar desta aula</h2>
+<div class="list">
+<div class="item"><b>1</b> O feed Para Você é personalizado.</div>
+<div class="item"><b>2</b> Seguidores não garantem distribuição.</div>
+<div class="item"><b>3</b> Conteúdo, público e análise precisam trabalhar juntos.</div>
+</div>
+<div class="callout">Na próxima aula: como identificar seu público e descobrir o que ele realmente procura.</div>
+</section>
 </main>
-<footer><div class="wrap">TikTok sem Achismo — Curso de Crescimento. Material educativo independente; não é afiliado, patrocinado ou endossado pelo TikTok.</div></footer>
+<footer class="footer">
+<div class="progress" aria-label="Progresso da apresentação"><span id="bar"></span></div>
+<div class="counter" id="counter">01 / 10</div>
+<div class="hint">Use ← → para navegar</div>
+<div class="controls"><button id="prev" aria-label="Slide anterior">←</button><button id="next" class="primary" aria-label="Próximo slide">Próximo →</button><button id="full" aria-label="Tela cheia">⛶</button></div>
+</footer>
+</div>
 <script>
-function gradeQuiz(){const key={q1:'b',q2:'b',q3:'a',q4:'b',q5:'c'};let score=0,missing=[];for(const [q,a] of Object.entries(key)){const chosen=document.querySelector('input[name="'+q+'"]:checked');if(!chosen)missing.push(q);else if(chosen.value===a)score++;}const box=document.getElementById('result');if(missing.length){box.textContent='Responda às cinco questões antes de corrigir.';box.style.color='#f4c46b';return;}const feedback={q1:'Seguidores não garantem distribuição.',q2:'O feed apresenta recomendações personalizadas.',q3:'O comportamento de assistir ao vídeo é um sinal considerado.',q4:'Hashtags não garantem viralização.',q5:'Uma análise consistente considera vários indicadores.'};box.innerHTML='Resultado: '+score+' de 5 acertos. '+(score===5?'Excelente: você compreendeu os conceitos centrais.':score>=3?'Bom resultado. Revise os pontos em que teve dúvida.':'Releia a aula e tente novamente.');box.style.color=score>=3?'#55dfbd':'#f4c46b';}
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const bar=document.getElementById('bar'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));bar.style.width=((current+1)/slides.length*100)+'%';counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=current===0;prev.style.opacity=current===0?'.4':'1';next.textContent=current===slides.length-1?'Reiniciar ↻':'Próximo →';}
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current===slides.length-1?0:current+1));
+document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();});
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+let startX=0;document.querySelector('.stage').addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.stage').addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-startX;if(Math.abs(d)>60)show(current+(d<0?1:-1));},{passive:true});
+show(0);
 </script>
-</body></html>
+</body>
+</html>
