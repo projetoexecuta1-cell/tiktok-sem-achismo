@@ -163,7 +163,7 @@ Apresente a resposta em tabela e termine com as três próximas ações mais imp
  document.getElementById('exportCsv').addEventListener('click',function(){
   if(!entries.length){alert('Ainda não existem registros.');return;}
   const rows=[['Data','Tema','Hipótese','Variável','Observação']].concat(entries.map(x=>[x.date,x.theme,x.hypothesis,x.variable,x.observation]));
-  const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\\r\n');
+  const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='registro-experimentos-tiktok-sem-achismo.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
  });
  document.getElementById('clearLog').addEventListener('click',function(){if(entries.length&&confirm('Apagar todos os registros deste navegador?')){entries=[];save();render();}});
